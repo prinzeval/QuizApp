@@ -64,6 +64,17 @@ export function onUnauthorized(handler: (() => void) | null): void {
   unauthorizedHandler = handler;
 }
 
+let paymentRequiredHandler: (() => void) | null = null;
+
+/** Called when an action needs credits the user doesn't have (402). */
+export function onPaymentRequired(handler: (() => void) | null): void {
+  paymentRequiredHandler = handler;
+}
+
+export function reportStatus(status: number): void {
+  if (status === 402) paymentRequiredHandler?.();
+}
+
 export async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const token = tokenStore.get();
   const headers = new Headers(init.headers);
@@ -82,6 +93,8 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
 
   // A saved token the server no longer accepts (expired, account deleted): end the session.
   if (response.status === 401 && token) unauthorizedHandler?.();
+
+  reportStatus(response.status);
 
   if (!response.ok) {
     const { message, validationErrors = [] } = (body ?? {}) as ErrorBody;

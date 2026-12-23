@@ -39,6 +39,10 @@ export function PrivacyPage() {
           don't record calls.
         </li>
         <li>
+          <strong>Payments:</strong> what you bought, when, and how many credits you've used. Our payment provider, Bachs, collects your card details. We never see or
+          store them.
+        </li>
+        <li>
           <strong>Technical data:</strong> basic logs (such as IP address, browser type, request times and errors) that keep the service secure and working. If
           error reporting is enabled, crash reports include the page, the error and your account id, but not your email or files.
         </li>
@@ -50,7 +54,7 @@ export function PrivacyPage() {
       <h2>How we use it</h2>
       <ul>
         <li>To provide SmartQuiz: sign you in, store your files, generate study material, run rooms, quizzes, chat and calls.</li>
-        <li>To send account emails you need, such as password reset links.</li>
+        <li>To send account emails you need, such as password reset links, email codes and purchase confirmations.</li>
         <li>To keep the service safe: prevent abuse, enforce fair-use limits, and fix bugs.</li>
         <li>To improve SmartQuiz in general (for example, which features are used), without building advertising profiles.</li>
       </ul>
@@ -82,6 +86,9 @@ export function PrivacyPage() {
         <li>
           <strong>Google</strong> provides "Continue with Google" sign-in, if you choose it.
         </li>
+        <li>
+          <strong>Bachs</strong> processes payments. We send it your name, email and the amount when you buy credits.
+        </li>
         <li>An email delivery provider sends account emails such as password resets.</li>
         <li>An error-monitoring service (Sentry) may receive crash reports so we can fix problems.</li>
       </ul>
@@ -98,7 +105,8 @@ export function PrivacyPage() {
       <p>
         We keep your data for as long as your account exists. Files and content you delete are removed from the service. When you delete your account, we delete
         your profile, profile photo and every room you own, including everything in it, and remove you from rooms others own. Backups and logs that may contain
-        your data are cleared within 30 days. Messages you sent in rooms owned by other people may remain in those rooms without your name attached.
+        your data are cleared within 30 days. Messages you sent in rooms owned by other people may remain in those rooms without your name attached. We
+        keep a scrambled code made from your email, which can't be read back, so free credits are only given once.
       </p>
 
       <h2>Your choices and rights</h2>

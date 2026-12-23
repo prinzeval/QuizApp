@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Anchor, Box, Container, Divider, Group, Image, Text, Title, Typography } from "@mantine/core";
 import { IconArrowLeft } from "@tabler/icons-react";
 
-export const LEGAL_LAST_UPDATED = "October 20, 2026";
+export const LEGAL_LAST_UPDATED = "December 23, 2026";
 export const SUPPORT_EMAIL = "support@smartquiz.app";
 
 /** A calm, readable page for the privacy policy and terms (public, works logged in or out). */
@@ -47,6 +47,9 @@ export function LegalLayout({ title, intro, children }: { title: string; intro: 
         </Box>
 
         <Group component="nav" aria-label="Legal" justify="center" gap="lg" mt="xl">
+          <Anchor component={Link} to="/pricing" size="sm" c="dimmed">
+            Pricing
+          </Anchor>
           <Anchor component={Link} to="/privacy" size="sm" c="dimmed">
             Privacy Policy
           </Anchor>

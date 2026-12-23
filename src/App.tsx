@@ -24,6 +24,10 @@ const PrivacyPage = lazy(() => import("./pages/PrivacyPage.tsx").then(module => 
 const TermsPage = lazy(() => import("./pages/TermsPage.tsx").then(module => ({ default: module.TermsPage })));
 const MaterialViewerPage = lazy(() => import("./features/materials/viewer/MaterialViewerPage.tsx").then(module => ({ default: module.MaterialViewerPage })));
 
+const BillingPage = lazy(() => import("./pages/BillingPage.tsx").then(m => ({ default: m.BillingPage })));
+const SalesPage = lazy(() => import("./pages/SalesPage.tsx").then(m => ({ default: m.SalesPage })));
+const PricingPage = lazy(() => import("./pages/PricingPage.tsx").then(m => ({ default: m.PricingPage })));
+
 const pageLoader = (
   <Center py={96}>
     <Loader aria-label="Loading" />
@@ -85,12 +89,36 @@ export function App() {
                     </Suspense>
                   }
                 />
+                <Route
+                  path="/billing"
+                  element={
+                    <Suspense fallback={pageLoader}>
+                      <BillingPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/sales"
+                  element={
+                    <Suspense fallback={pageLoader}>
+                      <SalesPage />
+                    </Suspense>
+                  }
+                />
                 <Route path="/settings/*" element={<SettingsPage />} />
               </Route>
             </Route>
             {/* Public: work logged in or out (a reset link may be opened in a browser where someone is signed in). */}
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
+            <Route
+              path="/pricing"
+              element={
+                <Suspense fallback={pageLoader}>
+                  <PricingPage />
+                </Suspense>
+              }
+            />
             <Route
               path="/privacy"
               element={

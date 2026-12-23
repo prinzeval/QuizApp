@@ -22,23 +22,29 @@ import {
 import { useDisclosure, useWindowEvent } from "@mantine/hooks";
 import {
   IconCheck,
+  IconCoins,
   IconDeviceDesktop,
   IconHome,
   IconKey,
   IconLogout,
   IconMoon,
   IconPlus,
+  IconReceipt,
   IconSelector,
   IconSun,
   IconUserCircle,
 } from "@tabler/icons-react";
 import { useAuth } from "../auth/AuthContext.tsx";
 import { useIsMobile } from "../hooks/useIsMobile.ts";
+import { useBilling } from "../hooks/billing.ts";
 import { useRooms } from "../hooks/rooms.ts";
 import { RoomAvatar } from "./RoomAvatar.tsx";
 import { UserAvatar } from "./UserAvatar.tsx";
 import { CallProvider } from "../features/call/CallProvider.tsx";
 import { CallSpacer } from "../features/call/CallSpacer.tsx";
+import { ConfirmEmailOffer } from "../features/billing/ConfirmEmail.tsx";
+import { formatCredits } from "../features/billing/currency.ts";
+import { OutOfCreditsModal } from "../features/billing/OutOfCreditsModal.tsx";
 import { unreadOf } from "../lib/chatApi.ts";
 import { formatUnread } from "../features/chat/chatUtils.ts";
 import { useChatShowing } from "../features/chat/chatStore.ts";
@@ -74,12 +80,14 @@ export function AppLayout() {
           </Group>
         </AppShell.Header>
 
+        <OutOfCreditsModal />
         <AppShell.Navbar aria-label="Main navigation" bg="var(--app-sidebar)">
           <Sidebar />
         </AppShell.Navbar>
 
         <AppShell.Main bg="var(--app-canvas)">
           <Container size="lg" px={{ base: "md", sm: "xl" }} py={{ base: "lg", sm: 40 }}>
+            <ConfirmEmailOffer />
             <Outlet />
             <CallSpacer />
           </Container>
@@ -113,6 +121,7 @@ function MobileAvatarLink() {
 }
 
 function Sidebar() {
+  const billing = useBilling();
   const rooms = useRooms();
   const { pathname } = useLocation();
   const mobile = useIsMobile();
@@ -125,6 +134,23 @@ function Sidebar() {
 
       <AppShell.Section px="sm" pt={{ base: "sm", sm: 0 }}>
         <NavLink component={Link} to="/" label="All rooms" leftSection={<IconHome size={18} stroke={1.8} />} active={pathname === "/"} />
+        <NavLink
+          component={Link}
+          to="/billing"
+          label="Billing"
+          leftSection={<IconCoins size={18} stroke={1.8} />}
+          rightSection={
+            billing.data && (
+              <Text size="xs" c="dimmed">
+                {formatCredits(billing.data.balance)} credits
+              </Text>
+            )
+          }
+          active={pathname === "/billing"}
+        />
+        {billing.data?.admin && (
+          <NavLink component={Link} to="/sales" label="Sales" leftSection={<IconReceipt size={18} stroke={1.8} />} active={pathname === "/sales"} />
+        )}
         <NavLink
           component={Link}
           to="/settings"
@@ -228,6 +254,7 @@ function UserMenu() {
         <Menu.Item leftSection={<IconUserCircle size={16} />} onClick={() => navigate("/settings")}>
           Profile & settings
         </Menu.Item>
+        <Menu.Item leftSection={<IconCoins size={16} />} onClick={() => navigate("/billing")}>Billing</Menu.Item>
         <Menu.Item leftSection={<IconKey size={16} />} onClick={() => navigate("/settings/security")}>
           Change password
         </Menu.Item>

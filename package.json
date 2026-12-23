@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.125",
+    "@bachs/js": "^0.2.0",
     "@dagrejs/dagre": "^3.1.1",
     "@livekit/components-react": "^2.9.24",
     "@mantine/charts": "^9.6.3",

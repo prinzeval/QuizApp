@@ -31,9 +31,6 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
           <Text c="white" fz={34} fw={700} lh={1.25} mt={40} style={{ letterSpacing: "-0.02em" }}>
             Turn your notes into <Scribble>quizzes</Scribble> and actually remember what you read.
           </Text>
-          <Text ff="Caveat, cursive" fz={26} c="yellow.3" mt={28}>
-            made with love for Nana ♥
-          </Text>
         </Stack>
       </Box>
 
@@ -55,6 +52,9 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
             </Text>
           )}
           <Group component="nav" aria-label="Legal" justify="center" gap="md">
+            <Anchor component={Link} to="/pricing" size="xs" c="dimmed">
+              Pricing
+            </Anchor>
             <Anchor component={Link} to="/privacy" size="xs" c="dimmed">
               Privacy
             </Anchor>

@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ActionIcon, Alert, Box, Button, Group, ScrollArea, Stack, Text, VisuallyHidden } from "@mantine/core";
 import { IconAlertCircle, IconArrowDown, IconRefresh } from "@tabler/icons-react";
 import { useAuth } from "../../auth/AuthContext.tsx";
-import { tokenStore } from "../../lib/api.ts";
+import { reportStatus, tokenStore } from "../../lib/api.ts";
 import { learningApi, type StoredTutorMessage, type TutorConversation } from "../../lib/learningApi.ts";
 import { queryKeys } from "../../hooks/queryKeys.ts";
 import { Composer } from "./Composer.tsx";
@@ -132,6 +132,11 @@ export function ChatSession({ roomId, conversationId, initialMessages, initialPr
       new DefaultChatTransport<TutorUIMessage>({
         api: learningApi.chatUrl(roomId, conversationId),
         headers: () => ({ Authorization: `Bearer ${tokenStore.get() ?? ""}` }),
+        fetch: async (input, init) => {
+          const response = await fetch(input, init);
+          reportStatus(response.status);
+          return response;
+        },
         // The server keeps the history; it only wants the newest message.
         prepareSendMessagesRequest: ({ messages }) => ({ body: { message: messages[messages.length - 1] } }),
       }),

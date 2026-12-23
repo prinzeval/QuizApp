@@ -60,20 +60,34 @@ export function TermsPage() {
         SmartQuiz isn't a backup service.
       </p>
 
-      <h2>7. Third-party services</h2>
+      <h2>7. Credits and payments</h2>
+      <ul>
+        <li>AI features use credits. You buy credits in packs, and there is no subscription or automatic renewal. The price is shown before you pay.</li>
+        <li>Credits don't expire. They can only be used in SmartQuiz, and can't be exchanged for cash or moved to another account.</li>
+        <li>How many credits something uses depends on the length of your files and what you ask for. We may change prices, but not for credits you already have.</li>
+        <li>
+          If you change your mind, email us within 14 days of buying and we'll refund a pack you haven't started using. If something went wrong on our side, tell us
+          and we'll put it right. This doesn't limit refund rights you have by law.
+        </li>
+        <li>Free credits are given once per person and can't be refunded. We may remove credits gained by making extra accounts, and hold credits while a payment is disputed.</li>
+        <li>Bachs processes payments for Fufu Softwares Limited, the company behind SmartQuiz. That name may appear on your card statement.</li>
+        <li>Deleting your account deletes any credits left on it.</li>
+      </ul>
+
+      <h2>8. Third-party services</h2>
       <p>
-        SmartQuiz uses other services to work, including AI providers (DeepSeek and Google Gemini), LiveKit for calls, Google for sign-in, and Railway and Vercel
+        SmartQuiz uses other services to work, including AI providers (DeepSeek and Google Gemini), LiveKit for calls, Google for sign-in, Bachs for payments, and Railway and Vercel
         for hosting. Our <Link to="/privacy">Privacy Policy</Link> explains how data is shared with them.
       </p>
 
-      <h2>8. Ending your account</h2>
+      <h2>9. Ending your account</h2>
       <p>
         You can stop using SmartQuiz and delete your account at any time in <Link to="/settings/account">Settings → Account</Link>. Deleting your account deletes
         your data as described in the Privacy Policy. We may suspend or close accounts that seriously or repeatedly break these terms, or if we have to stop
         offering the service; where we reasonably can, we'll give notice so you can save your files.
       </p>
 
-      <h2>9. Disclaimers and liability</h2>
+      <h2>10. Disclaimers and liability</h2>
       <p>
         SmartQuiz is provided "as is" and "as available", without warranties of any kind, to the fullest extent the law allows. We aren't responsible for exam
         results, lost study time, or indirect or consequential losses. To the extent the law allows, our total liability to you for any claim about the service
@@ -81,13 +95,13 @@ export function TermsPage() {
         you have under consumer law that can't be waived.
       </p>
 
-      <h2>10. Changes to these terms</h2>
+      <h2>11. Changes to these terms</h2>
       <p>
         We may update these terms as SmartQuiz grows. We'll change the date at the top, and for important changes we'll let you know in the app or by email before
         they take effect. If you keep using SmartQuiz after that, you accept the updated terms.
       </p>
 
-      <h2>11. Contact</h2>
+      <h2>12. Contact</h2>
       <p>
         Questions about these terms? Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
       </p>

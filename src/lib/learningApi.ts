@@ -1,4 +1,4 @@
-import { ApiError, BASE_URL, request, tokenStore, type FieldErrors, type RoomRole } from "./api.ts";
+import { ApiError, BASE_URL, request, reportStatus, tokenStore, type FieldErrors, type RoomRole } from "./api.ts";
 
 const room = (roomId: string) => `/app/rooms/${encodeURIComponent(roomId)}`;
 const json = (method: string, body?: unknown): RequestInit => ({ method, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -348,6 +348,7 @@ export function uploadMaterials(roomId: string, files: File[], onProgress?: (fra
       const fieldErrors: FieldErrors = {};
       (body.validationErrors ?? []).forEach(({ path, message }) => (fieldErrors[String(path[0] ?? "form")] ??= message));
       const message = body.validationErrors?.[0]?.message ?? body.message ?? "Upload failed.";
+      reportStatus(xhr.status);
       reject(new ApiError(message, xhr.status, fieldErrors));
     };
     xhr.send(form);
